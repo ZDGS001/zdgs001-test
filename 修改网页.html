@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在地共生职旅盲盒 - 体验版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+        
+        body {
+            background-color: #f8f5e6;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            margin: 0 auto;
+            max-width: 100%;
+            padding-bottom: 120px;
+        }
+        
+        /* 原有样式保持不变 */
+        .header {
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            color: #2d2d2d;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .header p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .card {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .card h2 {
+            font-size: 20px;
+            margin-bottom: 16px;
+            color: #2d2d2d;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .btn-primary {
+            background-color: #ff7a45;
+            color: #fff;
+        }
+        
+        .btn-primary:hover {
+            background-color: #ff6b35;
+        }
+        
+        .prop-pack {
+            text-align: center;
+        }
+        
+        .prop-pack img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            margin-bottom: 16px;
+            border-radius: 12px;
+        }
+        
+        .prop-pack .price {
+            font-size: 24px;
+            color: #ff7a45;
+            font-weight: bold;
+            margin: 12px 0;
+        }
+        
+        .prop-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 20px 0;
+        }
+        
+        .prop-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            padding: 8px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+        
+        .prop-item .icon {
+            min-width: 32px;
+            height: 32px;
+            background-color: #f0f9eb;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #52c41a;
+            font-weight: bold;
+        }
+        
+        .game-container {
+            text-align: center;
+        }
+        
+        .game-question {
+            font-size: 16px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .game-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .game-option {
+            padding: 16px;
+            border: 2px solid #e8e8e8;
+            border-radius: 12px;
+            background-color: #fafafa;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 15px;
+        }
+        
+        .game-option:hover {
+            border-color: #ff7a45;
+            background-color: #fff7e6;
+        }
+        
+        .game-option.selected {
+            border-color: #1890ff;
+            background-color: #e6f7ff;
+        }
+        
+        .reward-info {
+            font-size: 14px;
+            color: #666;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+        
+        .stories-container {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+            border-radius: 12px;
+            background-color: #f9f9f9;
+        }
+        
+        .story-item {
+            padding: 20px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .story-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .story-text {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #666;
+        }
+        
+        .story-nav {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .story-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #e8e8e8;
+            cursor: pointer;
+        }
+        
+        .story-dot.active {
+            background-color: #ff7a45;
+        }
+        
+        .footer-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            padding: 12px 0;
+            box-shadow: 0 -2px 20px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #666;
+            font-size: 12px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        
+        .nav-item.active {
+            color: #ff7a45;
+            background-color: #fff2e8;
+        }
+        
+        /* 新增：二维码区域样式 */
+        .qrcode-section {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .qrcode-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .qrcode-img {
+            width: 200px;
+            height: 200px;
+            border: 2px solid #f0f0f0;
+            border-radius: 8px;
+            padding: 10px;
+            background-color: white;
+            margin-bottom: 15px;
+        }
+        
+        .qrcode-text {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2d2d2d;
+            margin-bottom: 5px;
+        }
+        
+        .qrcode-expiry {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 20px;
+        }
+        
+        .buy-options {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .buy-option {
+            flex: 1;
+            min-width: 150px;
+            max-width: 200px;
+        }
+        
+        /* 新增：淘宝风格简单新手指引样式 */
+        .guide-mask {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 9998;
+            display: none;
+        }
+        
+        .guide-highlight {
+            position: absolute;
+            border: 2px solid #ff7a45;
+            border-radius: 8px;
+            box-shadow: 0 0 0 5000px rgba(0, 0, 0, 0.6), 0 0 15px rgba(255, 122, 69, 0.8);
+            z-index: 9999;
+            pointer-events: none;
+        }
+        
+        .guide-tooltip {
+            position: absolute;
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            width: 320px;
+            max-width: 90vw;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            z-index: 10000;
+        }
+        
+        .guide-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ff7a45;
+            margin-bottom: 10px;
+        }
+        
+        .guide-content {
+            margin-bottom: 20px;
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .guide-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .guide-step-indicator {
+            font-size: 14px;
+            color: #888;
+        }
+        
+        .guide-btn {
+            padding: 8px 20px;
+            border-radius: 6px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .guide-btn-primary {
+            background-color: #ff7a45;
+            color: white;
+        }
+        
+        .guide-btn-primary:hover {
+            background-color: #ff6b35;
+        }
+        
+        .guide-btn-secondary {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+        
+        .guide-btn-secondary:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .guide-btn-skip {
+            background-color: transparent;
+            color: #888;
+        }
+        
+        .guide-btn-skip:hover {
+            color: #333;
+        }
+        
+        .guide-arrow {
+            position: absolute;
+            width: 0;
+            height: 0;
+        }
+        
+        .guide-arrow-top {
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 10px solid white;
+            top: -10px;
+        }
+        
+        .guide-arrow-bottom {
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 10px solid white;
+            bottom: -10px;
+        }
+        
+        .guide-arrow-left {
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-right: 10px solid white;
+            left: -10px;
+        }
+        
+        .guide-arrow-right {
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-left: 10px solid white;
+            right: -10px;
+        }
+        
+        .start-guide-btn {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            background-color: #ff7a45;
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 122, 69, 0.4);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .header p {
+                font-size: 13px;
+            }
+            
+            .card {
+                padding: 16px;
+            }
+            
+            .card h2 {
+                font-size: 18px;
+            }
+            
+            .prop-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .buy-options {
+                flex-direction: column;
+            }
+            
+            .buy-option {
+                max-width: 100%;
+            }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- 首页 -->
+    <div id="home-page" class="page active">
+        <div class="header">
+            <h1>在地共生——职旅盲盒</h1>
+            <p>探索地方文化，解锁职业旅程，每一天都有新发现!</p>
+        </div>
+        
+        <!-- 新增：二维码购买区域 -->
+        <div class="qrcode-section" id="qrcode-section">
+            <div class="qrcode-container">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjAwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiNmZmYiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBhbGlnbm1lbnQtYmFzZWxpbmU9Im1pZGRsZSIgZmlsbD0iIzMzMyI+UWFpIERhaSBDb2RlPC90ZXh0Pjwvc3ZnPg==" 
+                     alt="在地共生体验版二维码" 
+                     class="qrcode-img"
+                     id="qrcode-img">
+                <div class="qrcode-text">在地共生体验版</div>
+                <div class="qrcode-expiry">该二维码4月6日前有效</div>
+                
+                <div class="buy-options">
+                    <button class="btn btn-primary buy-option" id="webBuyBtn">网页直接购买</button>
+                    <button class="btn btn-secondary buy-option" id="openMiniProgram">扫码进入小程序</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card prop-pack" id="toolkit-section">
+            <h2>职旅道具包</h2>
+            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&h=400&q=80" alt="职旅道具包">
+            <p>解锁当地特色职业体验，包含地图、工具、任务卡等完整套件</p>
+            <div class="prop-list">
+                <div class="prop-item">
+                    <div class="icon">🗺️</div>
+                    <span>特色文化地图</span>
+                </div>
+                <div class="prop-item">
+                    <div class="icon">🛠️</div>
+                    <span>职业体验工具</span>
+                </div>
+                <div class="prop-item">
+                    <div class="icon">📋</div>
+                    <span>任务挑战卡</span>
+                </div>
+                <div class="prop-item">
+                    <div class="icon">🏅</div>
+                    <span>成就徽章</span>
+                </div>
+            </div>
+            <div class="price">￥29.9</div>
+            <button id="buyBtn" class="btn btn-primary pulse">立即购买</button>
+        </div>
+        
+        <div class="card" id="daily-question">
+            <h2>每日一题</h2>
+            <div class="game-container">
+                <p class="game-question">"在地共生"理念的核心是什么?</p>
+                <div class="game-options">
+                    <div class="game-option" data-index="0" data-correct="false">A.快速开发旅游资源，最大化商业利益</div>
+                    <div class="game-option" data-index="1" data-correct="true">B.人与地方建立可持续的互动关系</div>
+                    <div class="game-option" data-index="2" data-correct="false">C.引进外来商业品牌，促进经济发展</div>
+                    <div class="game-option" data-index="3" data-correct="false">D.保护传统工艺，禁止现代化改变</div>
+                </div>
+                <button id="submitBtn" class="btn btn-secondary" disabled>提交答案</button>
+                <div class="reward-info">
+                    <strong>今日挑战奖励:</strong>
+                    <p>回答正确可获得 1积分</p>
+                    <p>当前积分:<span id="score">0</span>分</p>
+                    <p>连续正确天数:<span id="streak">0</span>天</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card" id="culture-stories">
+            <h2>在地文化故事</h2>
+            <div class="stories-container" id="storiesContainer">
+                <div class="story-item">
+                    <h3 class="story-title">江南古镇的茶文化</h3>
+                    <p class="story-text">江南古镇的茶馆文化源远流长，不仅是品茶的地方，更是社区交流、信息传递的重要场所。</p>
+                </div>
+            </div>
+            <div class="story-nav">
+                <div class="story-dot active"></div>
+                <div class="story-dot"></div>
+                <div class="story-dot"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 卡包页面 -->
+    <div id="card-page" class="page">
+        <div class="header">
+            <h1>我的卡包</h1>
+            <p>查看已获得的职旅卡片和成就</p>
+        </div>
+        <div class="card">
+            <h2>已收集卡片</h2>
+            <div style="text-align: center; padding: 40px 0;">
+                <p>卡片收集功能开发中...</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 我的页面 -->
+    <div id="mine-page" class="page">
+        <div class="header">
+            <h1>个人中心</h1>
+            <p>查看个人信息和游戏进度</p>
+        </div>
+        <div class="card">
+            <h2>我的成就</h2>
+            <div style="text-align: center; padding: 40px 0;">
+                <p>个人中心功能开发中...</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 底部导航栏 -->
+    <div class="footer-nav">
+        <div class="nav-item active" data-target="home">
+            <span style="font-size:20px;">🏠</span>
+            <span>首页</span>
+        </div>
+        <div class="nav-item" data-target="card">
+            <span style="font-size:20px;">📦</span>
+            <span>卡包</span>
+        </div>
+        <div class="nav-item" data-target="mine">
+            <span style="font-size:20px;">👤</span>
+            <span>我的</span>
+        </div>
+    </div>
+    
+    <!-- 新手指引系统 - 淘宝风格 -->
+    <div class="guide-mask" id="guide-mask"></div>
+    <div class="guide-highlight" id="guide-highlight"></div>
+    <div class="guide-tooltip" id="guide-tooltip" style="display:none;">
+        <div class="guide-title" id="guide-title">欢迎使用"在地共生职旅盲盒"</div>
+        <div class="guide-content" id="guide-content">我们将引导您了解主要功能</div>
+        <div class="guide-buttons">
+            <button class="guide-btn guide-btn-skip" id="guide-skip">跳过</button>
+            <div class="guide-step-indicator" id="guide-step-indicator">1/4</div>
+            <div>
+                <button class="guide-btn guide-btn-secondary" id="guide-prev">上一步</button>
+                <button class="guide-btn guide-btn-primary" id="guide-next">下一步</button>
+            </div>
+        </div>
+        <div class="guide-arrow" id="guide-arrow"></div>
+    </div>
+    
+    <!-- 开始引导按钮 -->
+    <button class="start-guide-btn" id="start-guide-btn">?</button>
+    
+    <script>
+        // 淘宝风格新手指引
+        const guideSteps = [
+            {
+                element: "#qrcode-section",
+                title: "小程序购买入口",
+                content: "这里是购买入口，可以扫描二维码进入小程序，或在网页直接购买。",
+                position: "bottom"
+            },
+            {
+                element: "#daily-question",
+                title: "每日挑战赢积分",
+                content: "每天回答一个问题，答对可得1积分，累计连续正确天数。",
+                position: "top"
+            },
+            {
+                element: "#toolkit-section",
+                title: "职旅道具包",
+                content: "购买道具包可获得完整体验，购买成功会奖励100积分。",
+                position: "top"
+            },
+            {
+                element: ".footer-nav",
+                title: "页面导航",
+                content: "通过底部导航栏切换不同页面：首页、卡包、个人中心。",
+                position: "top"
+            }
+        ];
+        
+        let currentStep = 0;
+        let isGuideActive = false;
+        
+        // 页面切换功能
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                this.classList.add('active');
+                
+                const target = this.getAttribute('data-target');
+                document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+                document.getElementById(`${target}-page`).classList.add('active');
+            });
+        });
+        
+        // 购买功能
+        document.getElementById('buyBtn').addEventListener('click', function() {
+            const buyBtn = this;
+            buyBtn.textContent = '购买中...';
+            buyBtn.disabled = true;
+            
+            setTimeout(() => {
+                buyBtn.textContent = '已购买';
+                buyBtn.classList.remove('btn-primary');
+                buyBtn.classList.add('btn-secondary');
+                buyBtn.disabled = true;
+                buyBtn.classList.remove('pulse');
+                
+                alert('🎉 购买成功!获得100积分奖励!');
+            }, 1000);
+        });
+        
+        // 网页购买按钮
+        document.getElementById('webBuyBtn').addEventListener('click', function() {
+            if (confirm('确定在网页直接购买吗？')) {
+                alert('即将跳转到购买页面...');
+            }
+        });
+        
+        // 小程序按钮
+        document.getElementById('openMiniProgram').addEventListener('click', function() {
+            alert('请使用微信扫描上方二维码进入小程序');
+        });
+        
+        // 答题功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const options = document.querySelectorAll('.game-option');
+            const submitBtn = document.getElementById('submitBtn');
+            let selectedOption = null;
+            
+            options.forEach(option => {
+                option.addEventListener('click', function() {
+                    options.forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedOption = parseInt(this.dataset.index);
+                    submitBtn.disabled = false;
+                });
+            });
+            
+            submitBtn.addEventListener('click', function() {
+                if (selectedOption === null) return;
+                
+                const isCorrect = options[selectedOption].dataset.correct === 'true';
+                
+                options.forEach(option => {
+                    option.style.pointerEvents = 'none';
+                });
+                
+                if (isCorrect) {
+                    const scoreElement = document.getElementById('score');
+                    const streakElement = document.getElementById('streak');
+                    
+                    let score = parseInt(scoreElement.textContent) || 0;
+                    let streak = parseInt(streakElement.textContent) || 0;
+                    
+                    score += 1;
+                    streak += 1;
+                    
+                    scoreElement.textContent = score;
+                    streakElement.textContent = streak;
+                    
+                    alert('回答正确！获得1积分');
+                } else {
+                    alert('回答错误，正确答案是B');
+                }
+                
+                submitBtn.disabled = true;
+            });
+        });
+        
+        // 故事轮播
+        document.addEventListener('DOMContentLoaded', function() {
+            const dots = document.querySelectorAll('.story-dot');
+            const container = document.getElementById('storiesContainer');
+            const stories = [
+                {
+                    title: "江南古镇的茶文化",
+                    text: "江南古镇的茶馆文化源远流长，不仅是品茶的地方，更是社区交流、信息传递的重要场所。"
+                },
+                {
+                    title: "闽南红砖古厝",
+                    text: "红砖古厝是闽南地区特有的建筑风格，采用当地特有的红砖建成，屋顶呈燕尾脊，装饰精美。"
+                },
+                {
+                    title: "丝绸之路上的手工艺",
+                    text: "古代丝绸之路不仅是贸易通道，更是文化交流的桥梁。沿线地区的手工艺人传承了独特的技艺。"
+                }
+            ];
+            
+            let currentStory = 0;
+            
+            function showStory(index) {
+                if (index < 0) index = stories.length - 1;
+                if (index >= stories.length) index = 0;
+                
+                currentStory = index;
+                container.innerHTML = `
+                    <div class="story-item">
+                        <h3 class="story-title">${stories[index].title}</h3>
+                        <p class="story-text">${stories[index].text}</p>
+                    </div>
+                `;
+                
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle('active', i === index);
+                });
+            }
+            
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    showStory(index);
+                });
+            });
+            
+            setInterval(() => {
+                showStory((currentStory + 1) % stories.length);
+            }, 5000);
+        });
+        
+        // 新手指引功能 - 淘宝风格
+        function startGuide() {
+            isGuideActive = true;
+            currentStep = 0;
+            document.getElementById('guide-mask').style.display = 'block';
+            document.getElementById('start-guide-btn').style.display = 'none';
+            showStep(currentStep);
+        }
+        
+        function showStep(step) {
+            if (step < 0 || step >= guideSteps.length) {
+                endGuide();
+                return;
+            }
+            
+            currentStep = step;
+            const stepData = guideSteps[step];
+            
+            // 更新引导内容
+            document.getElementById('guide-title').textContent = stepData.title;
+            document.getElementById('guide-content').textContent = stepData.content;
+            document.getElementById('guide-step-indicator').textContent = `${step + 1}/${guideSteps.length}`;
+            
+            // 获取目标元素
+            const targetElement = document.querySelector(stepData.element);
+            if (!targetElement) {
+                console.log(`元素未找到: ${stepData.element}`);
+                // 如果找不到元素，跳到下一步
+                setTimeout(() => showStep(step + 1), 100);
+                return;
+            }
+            
+            // 确保目标元素可见
+            if (step > 0) {
+                targetElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            
+            // 等待滚动完成
+            setTimeout(() => {
+                const rect = targetElement.getBoundingClientRect();
+                const highlight = document.getElementById('guide-highlight');
+                const tooltip = document.getElementById('guide-tooltip');
+                const arrow = document.getElementById('guide-arrow');
+                
+                // 设置高亮框
+                highlight.style.width = `${rect.width}px`;
+                highlight.style.height = `${rect.height}px`;
+                highlight.style.top = `${rect.top + window.scrollY}px`;
+                highlight.style.left = `${rect.left + window.scrollX}px`;
+                highlight.style.display = 'block';
+                
+                // 设置提示框位置
+                const tooltipWidth = 320;
+                const tooltipHeight = 180;
+                
+                // 根据位置设置提示框
+                arrow.className = 'guide-arrow';
+                
+                if (stepData.position === 'top') {
+                    // 提示框在目标上方
+                    let top = rect.top + window.scrollY - tooltipHeight - 20;
+                    let left = rect.left + window.scrollX + rect.width/2 - tooltipWidth/2;
+                    
+                    // 确保提示框不超出屏幕
+                    if (top < 20) {
+                        top = rect.bottom + window.scrollY + 20;
+                        arrow.classList.add('guide-arrow-top');
+                    } else {
+                        arrow.classList.add('guide-arrow-bottom');
+                    }
+                    
+                    if (left < 20) left = 20;
+                    if (left + tooltipWidth > window.innerWidth - 20) {
+                        left = window.innerWidth - tooltipWidth - 20;
+                    }
+                    
+                    tooltip.style.top = `${top}px`;
+                    tooltip.style.left = `${left}px`;
+                } else {
+                    // 提示框在目标下方
+                    let top = rect.bottom + window.scrollY + 20;
+                    let left = rect.left + window.scrollX + rect.width/2 - tooltipWidth/2;
+                    
+                    // 确保提示框不超出屏幕
+                    if (top + tooltipHeight > window.innerHeight + window.scrollY - 20) {
+                        top = rect.top + window.scrollY - tooltipHeight - 20;
+                        arrow.classList.add('guide-arrow-bottom');
+                    } else {
+                        arrow.classList.add('guide-arrow-top');
+                    }
+                    
+                    if (left < 20) left = 20;
+                    if (left + tooltipWidth > window.innerWidth - 20) {
+                        left = window.innerWidth - tooltipWidth - 20;
+                    }
+                    
+                    tooltip.style.top = `${top}px`;
+                    tooltip.style.left = `${left}px`;
+                }
+                
+                tooltip.style.display = 'block';
+            }, 300);
+        }
+        
+        function endGuide() {
+            isGuideActive = false;
+            document.getElementById('guide-mask').style.display = 'none';
+            document.getElementById('guide-highlight').style.display = 'none';
+            document.getElementById('guide-tooltip').style.display = 'none';
+            document.getElementById('start-guide-btn').style.display = 'flex';
+            
+            // 标记为已完成
+            try {
+                localStorage.setItem('在地共生_新手指引_已查看', 'true');
+            } catch (e) {}
+        }
+        
+        // 绑定按钮事件
+        document.getElementById('start-guide-btn').addEventListener('click', startGuide);
+        document.getElementById('guide-next').addEventListener('click', () => showStep(currentStep + 1));
+        document.getElementById('guide-prev').addEventListener('click', () => showStep(currentStep - 1));
+        document.getElementById('guide-skip').addEventListener('click', endGuide);
+        
+        // 点击遮罩层也可结束引导
+        document.getElementById('guide-mask').addEventListener('click', endGuide);
+        
+        // 页面加载后自动开始引导
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                try {
+                    const hasSeenGuide = localStorage.getItem('在地共生_新手指引_已查看');
+                    if (!hasSeenGuide) {
+                        startGuide();
+                    }
+                } catch (e) {
+                    startGuide();
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
